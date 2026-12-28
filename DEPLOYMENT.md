@@ -64,7 +64,7 @@ The API uses NODE_ENV=production, TRUST_PROXY_HOPS=1 behind Render, COOKIE_SAME_
 
 ## 4. Vercel
 
-Import the same repository, production branch main, root directory **.** and Node.js **24.x**. [vercel.json](vercel.json) sets Vite, install command `npm ci --prefix client`, build command `npm run build --prefix client` and output directory `client/dist`. No serverless function or SPA rewrite is needed for hash routing.
+Import the same repository, production branch main, root directory **.** and Node.js **24.x**. [vercel.json](vercel.json) sets Vite, install command `cd client && npm ci --include=dev`, build command `cd client && npm run build` and output directory `client/dist`. Leave dashboard command and output overrides off. Clear the Root Directory field to use the repository root. Selecting `client` would resolve the commands under `client/client` and omit the root configuration. The production CSS build needs the Tailwind development dependencies. Redeploy without the previous build cache after changing these settings. No serverless function or SPA rewrite is needed for hash routing.
 
 Set **VITE_API_URL=https://hirepilot-api.onrender.com** for Production only. The app appends /api itself. Rebuild after changing this variable. Never add private keys or MongoDB credentials to Vercel. Local development uses the Vite proxy and [client/.env.example](client/.env.example).
 
