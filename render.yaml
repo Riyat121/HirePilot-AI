@@ -1,0 +1,68 @@
+envVarGroups:
+  - name: hirepilot-search-access
+    envVars:
+      - key: SEARXNG_API_TOKEN
+        generateValue: true
+
+services:
+  - type: web
+    name: hirepilot-search
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: .
+    dockerfilePath: ./deploy/search.Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: SEARXNG_SECRET
+        generateValue: true
+      - fromGroup: hirepilot-search-access
+
+  - type: web
+    name: hirepilot-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: GMAIL_TEST_MODE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GMAIL_TOKEN_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: OAUTH_BASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: SEARXNG_URL
+        sync: false
+      - fromGroup: hirepilot-search-access
+      - key: RESEARCH_CONCURRENCY
+        value: "1"
+      - key: EXTRACTION_CONCURRENCY
+        value: "1"
+      - key: RECRUITER_CONCURRENCY
+        value: "1"

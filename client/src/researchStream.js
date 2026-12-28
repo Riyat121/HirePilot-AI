@@ -1,8 +1,9 @@
+import { base } from './apiBase.js'
 // Fetch supports POST bodies and cancellation on the same SSE connection.
 export async function postStream(path, body, signal, onProgress) {
   const headers = { 'X-HirePilot':'1', Accept: 'text/event-stream' }
   if (typeof body === 'string') headers['Content-Type'] = 'application/json'
-  const response = await fetch((import.meta.env.VITE_API_URL || '') + path, {
+  const response = await fetch(base + path, {
     credentials:'include',method: 'POST', body, headers, signal,
   })
   if (!response.headers.get('content-type')?.includes('text/event-stream')) {

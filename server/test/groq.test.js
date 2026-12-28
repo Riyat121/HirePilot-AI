@@ -23,7 +23,7 @@ test('Groq test route is absent in production', () => {
     const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/ai/test', { method: 'POST' })
     server.close()
     if (response.status !== 404) process.exitCode = 1
-  `], { env: { ...process.env, NODE_ENV: 'production' }, timeout: 15000 })
+  `], { env: { ...process.env, NODE_ENV: 'production', CORS_ORIGIN:'https://app.example.org', OAUTH_BASE_URL:'https://api.example.org' }, timeout: 15000 })
   assert.equal(result.status, 0)
 })
 

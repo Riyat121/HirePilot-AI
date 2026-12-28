@@ -139,6 +139,6 @@ test('production denies anonymous workflow requests', () => {
     const response = await fetch('http://127.0.0.1:' + server.address().port + '/api/agents/run', { method: 'POST' })
     server.close()
     if (response.status !== 401) process.exitCode = 1
-  `], { env: { ...process.env, NODE_ENV: 'production' }, timeout: 30000 })
+  `], { env: { ...process.env, NODE_ENV: 'production', CORS_ORIGIN:'https://app.example.org', OAUTH_BASE_URL:'https://api.example.org' }, timeout: 30000 })
   assert.equal(child.status, 0)
 })

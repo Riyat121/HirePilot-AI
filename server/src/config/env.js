@@ -8,6 +8,15 @@ function integer(name, fallback, min, max) {
   return Number.isInteger(value) && value >= min && value <= max ? value : fallback
 }
 
+const production = process.env.NODE_ENV === 'production'
+function publicOrigin(name, fallback) {
+  const value = process.env[name]?.trim().replace(/\/+$/, '') || (production ? '' : fallback)
+  const url = URL.parse(value)
+  if (!url || url.origin !== value || !['http:', 'https:'].includes(url.protocol) ||
+      (production && url.protocol !== 'https:')) throw new Error('Invalid or missing origin: ' + name)
+  return value
+}
+
 export const env = {
   emailFirst: {
     queries: integer('EMAIL_FIRST_QUERIES', 6, 1, 20),
@@ -77,8 +86,10 @@ export const env = {
   greenhouse: process.env.GREENHOUSE_BOARDS ?? 'okta:Okta,rubrik:Rubrik,twilio:Twilio,stripe:Stripe,pay2dc:PayPay India',
   lever: process.env.LEVER_BOARDS ?? 'meesho:Meesho,jumpcloud:JumpCloud,zeta:Zeta,coupa:Coupa',
   ashby: process.env.ASHBY_BOARDS ?? 'sarvam:Sarvam,openai:OpenAI,level-ai:Level AI,certa:Certa',
-  searxngUrl: process.env.SEARXNG_URL?.trim() || 'http://127.0.0.1:8080',
+  searxngUrl: process.env.SEARXNG_URL?.trim() || (production ? '' : 'http://127.0.0.1:8080'),
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGODB_URI,
-  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  corsOrigin: publicOrigin('CORS_ORIGIN', 'http://localhost:5173'),
+  oauthOrigin: publicOrigin('OAUTH_BASE_URL', 'http://localhost:' + (process.env.PORT || 5000)),
+  sameSite: production && process.env.COOKIE_SAME_SITE === 'none' ? 'none' : 'lax',
 }

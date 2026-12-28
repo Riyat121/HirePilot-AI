@@ -1,3 +1,4 @@
+import { base } from './apiBase.js'
 import { useEffect, useState } from 'react'
 
 const pageSize = 8
@@ -50,7 +51,7 @@ export default function Results({ search }) {
     const controller = new AbortController()
     async function discover() {
       try {
-        const response = await fetch((import.meta.env.VITE_API_URL || '') + '/api/jobs/discover', {
+        const response = await fetch(base + '/api/jobs/discover', {
           credentials:'include',method: 'POST', headers: { 'X-HirePilot':'1', 'Content-Type': 'application/json' },
           body: JSON.stringify({ resumeId: search.id }),
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]),

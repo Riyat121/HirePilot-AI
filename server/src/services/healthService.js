@@ -7,7 +7,7 @@ export const getHealth = async () => {
   try {
     database = await getDatabaseStatus()
   } catch (error) {
-    database = { connected: false, readyState: mongoose.connection.readyState, error: error.message }
+    database = { connected: false, readyState: mongoose.connection.readyState, error: 'Database unavailable' }
   }
 
   return {

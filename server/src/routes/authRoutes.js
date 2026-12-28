@@ -17,7 +17,7 @@ export function sessionMiddleware(req,res,next) {
   sessions ??= session({
     name:cookieName,secret:process.env.SESSION_SECRET,
     store:MongoStore.create({client:mongoose.connection.getClient(),dbName:mongoose.connection.name}),
-    cookie:{httpOnly:true,sameSite:'lax',secure:production,maxAge:8*60*60*1000,path:'/'},
+    cookie:{httpOnly:true,sameSite:env.sameSite,secure:production,maxAge:8*60*60*1000,path:'/'},
     saveUninitialized:false,resave:false,
   })
   sessions(req,res,next)
@@ -38,7 +38,7 @@ router.get('/me',async(req,res)=>{
 })
 
 router.post('/logout',authenticated,(req,res)=>{
-  req.session.destroy(error=>error?res.sendStatus(503):res.clearCookie(cookieName).json({success:true}))
+  req.session.destroy(error=>error?res.sendStatus(503):res.clearCookie(cookieName,{path:'/',secure:production,httpOnly:true,sameSite:env.sameSite}).json({success:true}))
 })
 router.post('/disconnect',authenticated,async(req,res)=>{
   const {id}=req.session.user

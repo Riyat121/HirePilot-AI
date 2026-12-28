@@ -41,6 +41,12 @@ export async function searchSearxng(input, { timeoutMs = 12000, engines, signal:
   if (!url || !['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
     throw new AppError('Invalid SEARXNG_URL configuration.', 503)
   }
+  const token = process.env.SEARXNG_API_TOKEN?.trim()
+  const headers = { Accept: 'application/json' }
+  if (token) {
+    if (url.protocol !== 'https:' || token.length < 32) throw new AppError('Invalid protected search configuration.', 503)
+    headers.Authorization = 'Bearer ' + token
+  }
   url.pathname = url.pathname.replace(/\/+$/, '') + '/search'
   url.search = new URLSearchParams({ q: query.data, format: 'json' })
   if (engines?.length) url.searchParams.set('engines', engines.join(','))
@@ -49,7 +55,7 @@ export async function searchSearxng(input, { timeoutMs = 12000, engines, signal:
   const signal = parent ? AbortSignal.any([parent, timeout]) : timeout
   let payload
   try {
-    const response = await fetch(url, { signal, redirect: 'error', headers: { Accept: 'application/json' } })
+    const response = await fetch(url, { signal, redirect: 'error', headers })
     if (!response.ok) {
       console.warn('[SearXNG] HTTP', response.status)
       if (response.status === 429) throw new AppError('SearXNG rate limit reached. Try again later.', 429)

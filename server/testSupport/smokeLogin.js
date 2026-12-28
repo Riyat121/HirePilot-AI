@@ -10,6 +10,7 @@ export async function smokeLogin(request, origin) {
   assert.equal(new URL(origin).hostname, '127.0.0.1')
   assert.equal(env.nodeEnv, 'development', 'Run smoke checks in development mode')
   env.corsOrigin = origin
+  env.oauthOrigin = origin
   const random = () => randomBytes(32).toString('base64url')
   Object.assign(process.env, {
     GOOGLE_CLIENT_ID: random(), GOOGLE_CLIENT_SECRET: random(), SESSION_SECRET: random(),

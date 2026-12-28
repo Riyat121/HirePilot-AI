@@ -21,7 +21,7 @@ export function authConfigurationIssues() {
 export const configured=()=>authConfigurationIssues().length===0
 
 export function oauth(flow) {
-  const base=process.env.OAUTH_BASE_URL || 'http://localhost:'+env.port
+  const base=env.oauthOrigin
   return new OAuth2Client(process.env.GOOGLE_CLIENT_ID,process.env.GOOGLE_CLIENT_SECRET,
     base+'/api/auth/'+flow+'/callback')
 }

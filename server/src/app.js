@@ -16,7 +16,7 @@ export function createApp(sessions=sessionMiddleware,guard=authenticated) {
 const app = express()
 if (process.env.TRUST_PROXY_HOPS==='1') app.set('trust proxy',1)
 
-app.use(cors({ origin: env.corsOrigin, credentials:true }))
+app.use(cors({ origin: (origin, done) => done(null, origin === env.corsOrigin), credentials:true }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 

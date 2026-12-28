@@ -7,7 +7,7 @@ export function createRenderer() {
   let browser
   async function launch() {
     const { chromium } = await import('playwright-core')
-    return chromium.launch({ channel: 'chrome', chromiumSandbox: true, timeout: 10000,
+    return chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome', chromiumSandbox: true, timeout: 10000,
       args: ['--host-resolver-rules=MAP * ~NOTFOUND', '--disable-background-networking', '--disable-quic',
         '--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--proxy-server=http://127.0.0.1:0'] })
   }

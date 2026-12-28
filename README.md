@@ -63,6 +63,10 @@ http://localhost:5000/api/auth/gmail/callback
 
 In separate terminals run `npm run dev --prefix server` and `npm run dev --prefix client`. Check [API health](http://localhost:5000/api/health), then open [HirePilot](http://localhost:5173) and sign in. Use localhost consistently for OAuth. Start with a nonpersonal sample document. Analysis sends résumé text to Gemini and the workflow can send relevant profile and job data to Groq.
 
+## Hosting
+
+Follow the [Vercel, Render and Atlas deployment guide](DEPLOYMENT.md) for production origins, OAuth callbacks, protected search and free-tier limits.
+
 ## Testing and operations
 
 ```sh

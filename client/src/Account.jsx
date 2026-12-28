@@ -1,8 +1,8 @@
+import { base } from './apiBase.js'
 import { sendPolicy,addressWarning } from '../../shared/sendPolicy.mjs'
 import { createContext,useContext,useEffect,useRef,useState } from 'react'
 
 const Account=createContext(null)
-const base=import.meta.env.VITE_API_URL || ''
 const button='rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm text-blue-700 hover:bg-blue-50 disabled:opacity-50'
 const labels={sending:'Sending',sent:'Sent',uncertain:'Delivery Uncertain',failed:'Failed'}
 async function api(path,data) {

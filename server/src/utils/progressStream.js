@@ -5,6 +5,7 @@ export async function withProgress(req, res, operation) {
   const cancel = () => { if (!res.writableEnded) controller.abort() }
   res.once('close', cancel)
 
+  let heartbeat
   function send(event, data) {
     if (controller.signal.aborted) return
     if (!res.headersSent) {
@@ -14,6 +15,10 @@ export async function withProgress(req, res, operation) {
         'X-Accel-Buffering': 'no',
       })
       res.flushHeaders()
+      heartbeat = setInterval(() => {
+        if (!controller.signal.aborted && !res.writableEnded) res.write(': keepalive\n\n')
+      }, 15000)
+      heartbeat.unref()
     }
     res.write('event: ' + event + '\ndata: ' + JSON.stringify(data) + '\n\n')
   }
@@ -33,6 +38,7 @@ export async function withProgress(req, res, operation) {
     send('failure', { success: false, message: error.isOperational ? error.message : 'Processing failed. Please retry.' })
     res.end()
   } finally {
+    clearInterval(heartbeat)
     res.off('close', cancel)
   }
 }
