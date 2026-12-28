@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202124; background: #fafafa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.field {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #dedfe4;
+  border-radius: 9px;
+  background: #fff;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #34363a;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.field:focus, select.field:focus {
+  border-color: #7293d9;
+  box-shadow: 0 0 0 3px rgba(64,112,207,.1);
+}
+.field::placeholder { color: #a7aab2; }
+div.field { height: auto; }
+.error { margin-top: 6px; color: #c74d4d; font-size: 11px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main > header { animation: enter .55s cubic-bezier(.2,.7,.2,1) both; }
+  form { animation: enter .65s .08s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+.field[type=url] { padding-left: 40px; }
+select.field { padding-right: 40px; }
