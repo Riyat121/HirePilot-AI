@@ -1,5 +1,13 @@
 {
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "client-nine-kappa-33.vercel.app" }],
+      "destination": "https://hirepilot-api-mss0.onrender.com/",
+      "permanent": false
+    }
+  ],
   "installCommand": "cd client && npm ci --include=dev",
   "buildCommand": "cd client && npm run build",
   "outputDirectory": "client/dist"

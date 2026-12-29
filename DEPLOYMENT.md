@@ -20,7 +20,7 @@ Use one stable frontend URL. Preview deployments have different origins and shou
 
 If signing in returns to the login screen while opening the API's /api/auth/me directly shows a user, the browser may be restricting third-party cookies. The API Docker image includes a separate frontend build with relative API paths. To use it, set CORS_ORIGIN and OAUTH_BASE_URL to the same public Render API origin, including https://, and redeploy. Use the Render origin as the app URL. Keep both Google callback URLs on Render. Set COOKIE_SAME_SITE to lax for this layout (update the Blueprint value if managing it there).
 
-The Vercel build stays available as a separate deployment, but it cannot make authenticated requests when the allowed origin is Render. Use one canonical entry point. To return to split hosting, restore the Vercel origin in CORS_ORIGIN and use the cookie settings above. Never copy a session token between hosts.
+The root redirect in vercel.json sends visitors on client-nine-kappa-33.vercel.app to the Render app before the session check. Other Vercel deployment URLs still serve the standalone frontend and cannot make authenticated requests when the allowed origin is Render. Update the host and destination if your domains change. To return to split hosting, remove the redirect, restore the Vercel origin in CORS_ORIGIN and use the cookie settings above. Never copy a session token between hosts.
 
 ## 2. Atlas and Google
 
