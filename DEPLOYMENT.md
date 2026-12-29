@@ -16,6 +16,12 @@ Use one stable frontend URL. Preview deployments have different origins and shou
 
 **Browser limitation.** On unrelated free domains, cookies require SameSite=None and Secure. Browsers blocking third-party cookies can still lose the session after redirect. Test with those restrictions in mind. For reliable sessions use an existing shared registrable domain such as app.example.org and api.example.org over HTTPS, set COOKIE_SAME_SITE=lax and update the frontend, CORS and OAuth origins and callbacks together. Do not weaken browser protections, remove CSRF checks or put session IDs in URLs.
 
+### Same-origin option without buying a domain
+
+If signing in returns to the login screen while opening the API's /api/auth/me directly shows a user, the browser may be restricting third-party cookies. The API Docker image includes a separate frontend build with relative API paths. To use it, set CORS_ORIGIN and OAUTH_BASE_URL to the same public Render API origin, including https://, and redeploy. Use the Render origin as the app URL. Keep both Google callback URLs on Render. Set COOKIE_SAME_SITE to lax for this layout (update the Blueprint value if managing it there).
+
+The Vercel build stays available as a separate deployment, but it cannot make authenticated requests when the allowed origin is Render. Use one canonical entry point. To return to split hosting, restore the Vercel origin in CORS_ORIGIN and use the cookie settings above. Never copy a session token between hosts.
+
 ## 2. Atlas and Google
 
 1. Create an Atlas Free cluster near the API region. Use a separate database user restricted to readWrite on hirepilot. Copy the Drivers connection string, encode password characters and specify the database, for example `mongodb+srv://USER:PASSWORD@CLUSTER/hirepilot?retryWrites=true&w=majority`. Keep TLS enabled.

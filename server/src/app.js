@@ -7,6 +7,7 @@ import agentRoutes from './routes/agentRoutes.js'
 import searchRoutes from './routes/searchRoutes.js'
 import resumeRoutes from './routes/resumeRoutes.js'
 import express from 'express'
+import { fileURLToPath } from 'node:url'
 import cors from 'cors'
 import { env } from './config/env.js'
 import healthRoutes from './routes/healthRoutes.js'
@@ -38,6 +39,10 @@ app.use('/api/resume', resumeRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/search', searchRoutes)
 
+// The hash-routed UI can share the API's host-only cookie on Render.
+if (env.nodeEnv === 'production' && env.corsOrigin === env.oauthOrigin) {
+  app.use(express.static(fileURLToPath(new URL('../../client/dist/', import.meta.url))))
+}
 
 app.use(notFoundHandler)
 app.use(errorHandler)
